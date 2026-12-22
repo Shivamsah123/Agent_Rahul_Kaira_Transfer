@@ -1,0 +1,24 @@
+# Environment & Secrets
+.env
+.env.local
+backend/.env
+backend/.env.local
+
+# Python / uv
+backend/.venv/
+**/__pycache__/
+**/*.py[cod]
+**/*.egg-info/
+
+# Local Databases & Call Logs
+backend/*.db
+backend/conversation_history.json
+backend/call_records.json
+
+# Node / Vite
+frontend/node_modules/
+frontend/dist/
+
+# OS / Editor
+.DS_Store
+Thumbs.db

@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "call-trans-agent"
+version = "1.0.0"
+description = "Voice AI assistant (Kaira & Rahul) built with LiveKit Agents for Python"
+requires-python = ">=3.10, <3.15"
+
+dependencies = [
+    "fastapi>=0.141.1",
+    "httpx>=0.28.0",
+    "livekit-agents>=1.6.1",
+    "livekit-plugins-ai-coustics~=0.2",
+    "python-dotenv",
+    "typing-extensions>=4.16.0",
+    "uvicorn>=0.52.4",
+]
+
+[tool.uv]
+# yarl 1.24.1 was published with only a cp310 wheel and no sdist, so it can't
+# install on Python 3.11+. Remove this once upstream uploads the remaining wheels.
+constraint-dependencies = ["yarl<1.24"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-dir]
+"" = "src"
